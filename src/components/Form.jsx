@@ -1,40 +1,20 @@
-import { useState } from "react";
-
-function Form(){
-    const [ name, setName ] = useState("");
-    const [ email, setEmail ] = useState("");
-    const [submitData, setSubmitData ] = useState(null);
-
-    const handleSubmit = (e)=> {
-        e.preventDefault();
-
-        setSubmitData({
-            name: name,
-            email:email
-        });
-    };
-
-    return (
-        <>
-            <form onSubmit={handleSubmit}>
-                <input type="text" value={name} onChange={(e)=> setName(e.target.value)}/>
-                <input type="email" value={email} onChange={(e)=> setEmail(e.target.value)}/>
-                <button type="submit">INVIA</button>
-            </form>
-
-            {submitData && (
-                <div>
-                    <h2>Dati inseriti:</h2>
-                    <p>Nome: {submitData.name}</p>
-                    <p>Email: {submitData.email}</p>
-                </div>
-            )}
-        </>
-    );
-
+function Form({ children, onSubmit }) {
+  
+  return <form onSubmit={onSubmit}>{children}</form>;
 }
 
+Form.Input = function Input({
+  type = "text",
+  value,
+  onChange,
+}) {
+  return (
+    <input type={type} value={value} onChange={onChange}/>
+  );
+};
+
+Form.Button = function Button({ children, type = "submit" }) {
+  return <button type={type}>{children}</button>;
+};
+
 export default Form;
-
-
-//per questo esercizio mi sono fatta aiutare dall'intelligenza artificiale, ho bisogno di qualche chiarimento. 

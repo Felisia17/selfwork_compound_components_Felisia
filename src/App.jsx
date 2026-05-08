@@ -1,28 +1,44 @@
+import Header from "./components/Header.jsx";
+import Main from "./components/Main.jsx";
+import Form from "./components/Form.jsx";
 import { useState } from "react";
-import Form from "./components/Form.jsx"
-
 
 function App() {
-  
-const [counter, setCounter] = useState(0);
+  const [nameList, setNameList] = useState(["Andrea", "Zena", "Luca", "Felisia", "Azzuraa"]);
+  const [input, setInput] = useState("");
 
-const increment = ()=>{
-setCounter((prev)=> prev + 1);
-}
+  const handleAdd = (e) => {
+    e.preventDefault();
+    if (!input.trim()) return;
 
-const decrement = ()=>{
-  setCounter((prev)=> prev - 1);
-}
+    setNameList([...nameList, input]);
+    setInput("");
+  };
+
   return (
     <>
-      <h1> Il mio COUNTER </h1>
-      <p> Counter value: {counter}</p>
-      <button id="increment" onClick={increment}>+</button>
-      <button id="decrement" onClick={decrement}>-</button>
+      <Header>
+  <h1>Compound Components</h1>
+      </Header>
 
-      <Form/>
+      <Main>
+         <Form onSubmit={handleAdd}>
+          <Form.Input value={input} onChange={(e) => setInput(e.target.value)}/>
+
+          <Form.Button>Aggiungi</Form.Button>
+        </Form>
+        <Main.List>
+          {nameList.map((name, index) => {
+            return (
+              <Main.List.Items key={index}>
+                {name}
+              </Main.List.Items>
+            );
+          })}
+        </Main.List>
+      </Main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
